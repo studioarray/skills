@@ -1,56 +1,40 @@
 # <Name> prototype
 
-A throwaway frontend prototype. The user dictates changes and watches them hot reload at `http://localhost:<port>`. Nobody reviews the code, so optimise for fast, correct changes and an app that always runs.
+A frontend prototype. The user dictates changes and watches them hot reload at `http://localhost:<port>`.
 
-These instructions apply to everything in this folder and take precedence over instructions from any parent folder.
+## Working here
 
-## Boundaries
-
-- Work only inside this folder. Never read config from, install into or modify anything outside it.
-- Keep the app runnable after every change. Avoid long broken states; the user is watching the browser.
-- Add a dependency only when the current change needs it, prefer what the platform already does, and tell the user when you add one.
+- Keep changes inside this folder. Looking at the surrounding project for reference is fine.
+- Keep the app runnable after each change; the user is watching the browser.
 
 ## Stack
 
-<framework>, Vite, strict TypeScript, pnpm. Vanilla CSS. Oxlint, Oxfmt and Stylelint.
+<framework>, Vite, strict TypeScript, <package-manager>. Oxlint, Oxfmt and Stylelint.
 
 ## Commands
 
-- `pnpm dev`: dev server on port <port>
-- `pnpm format`: format everything
-- `pnpm verify`: type check, lint and format check
+- `<pm> dev`: dev server on port <port>
+- `<pm> format`: format everything
+- `<pm> verify`: type check, lint and format check
 
-After every change, run `pnpm format` and then `pnpm verify`, and fix every error before reporting back. Don't silence a rule or loosen TypeScript to make an error go away; fix the code.
+After each change, run `<pm> format` and then `<pm> verify`, and fix any errors before reporting back.
 
-## CSS
+## Styles
 
-- Vanilla CSS only. No Tailwind, CSS-in-JS, CSS Modules or UI kits that bring their own styling.
-- Design tokens live in `src/styles/tokens.css` as custom properties. Use them instead of hard-coded values, and add a new token there when you need one.
-- Cascade layers are declared in `src/styles/index.css`: `tokens`, `base`, `components`. Put component styles inside `@layer components { … }`.
-- Use native nesting, `:has()`, container queries and other modern CSS freely.
-- Keep class names readable, because the user inspects styles in DevTools. Name classes after the component and its parts (for example `.card`, `.card-title`).
+Styles start as vanilla CSS:
 
-<!-- Keep only the section for this prototype's framework. -->
+- Tokens: custom properties in `src/styles/tokens.css`. The values are a starting point.
+- Cascade layers: declared in `src/styles/index.css` as `tokens`, `base`, `components`.
+- Component styles: <component-styles>, inside `@layer components { … }`.
+
+<!-- Keep only the section for this prototype's framework, if there is one. -->
 
 ## Svelte 5
 
-- Use runes: `$state`, `$derived`, `$effect`, `$props`, `$bindable`.
-- Don't use Svelte 4 syntax: no `export let`, no `$:` statements, no `on:click` (use `onclick`), no slots (use snippets and `{@render}`).
-- Put shared state in `.svelte.ts` modules that export `$state` objects.
-- Component styles go in the component's `<style>` block, which Svelte scopes automatically.
-- `pnpm check` runs `svelte-check`, which also reports accessibility and reactivity warnings. Fix them.
+- This is Svelte 5. Use runes (`$state`, `$derived`, `$effect`, `$props`) and Svelte 5 syntax (`onclick`, snippets), not Svelte 4's `export let`, `$:`, `on:click` or slots.
+- `<pm> check` runs `svelte-check`, which also covers templates.
 
 ## Solid 2
 
-- This is Solid 2.0. Use 2.0 APIs; the linter flags removed or renamed 1.x APIs.
-- Components run once. Reactivity comes from reading signals inside JSX, memos and effects.
-- Never destructure props; read them as `props.name`.
-- Use `<For>`, `<Show>` and the other control-flow components instead of `.map()` and ternaries in JSX.
-- Use `class`, not `className`.
-- Component styles go in a co-located `Component.css` file imported by the component.
-
-## React
-
-- Function components and hooks only. Follow the rules of hooks.
-- Keep state as local as possible and lift it only when components need to share it.
-- Component styles go in a co-located `Component.css` file imported by the component.
+- This is Solid 2.0. The linter flags 1.x APIs that were removed or renamed.
+- Components run once, and destructuring props breaks reactivity, so read them as `props.name`.
