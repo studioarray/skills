@@ -8,6 +8,7 @@ Reusable agent skills for exploring plans and decisions, implementing GitHub iss
 | [TypeScript Craft](typescript-craft/SKILL.md) | Guide backend and React TypeScript implementation, module structure, types, and tests. |
 | [Issue to PR](issue-to-pr/SKILL.md) | Coordinate implementation of a GitHub issue and its sub-issues, then review the resulting PR. |
 | [PR review orchestration](pr-review-orchestration/SKILL.md) | Coordinate QA and fixes for an existing PR until merge readiness. |
+| [Prototype setup](prototype-setup/SKILL.md) | Set up a self-contained Svelte, Solid or React prototype with vanilla CSS and fast linting in its own folder. |
 
 ## Install in Codex
 
