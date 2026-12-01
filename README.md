@@ -67,4 +67,4 @@ The orchestration skills expect GitHub access, a local repository checkout, and 
 
 These dependencies are not bundled here. Install them on each computer alongside this collection. TypeScript Craft includes its supporting references in this repository.
 
-Prototype setup needs Node.js and pnpm. It installs everything else inside each prototype's folder.
+Prototype setup needs Node.js and pnpm. It installs everything else inside each prototype's folder. It works standalone and also pairs well with the `prototype` skill from [mattpocock/skills](https://github.com/mattpocock/skills) as an optional companion for exploring UI variants.

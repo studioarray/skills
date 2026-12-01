@@ -1,6 +1,6 @@
 ---
 name: prototype-setup
-description: Set up a self-contained frontend prototype (Vite with Svelte 5, Solid 2, React or another framework, strict TypeScript, vanilla CSS, Oxlint, Oxfmt and Stylelint) in its own prototypes/<name>/ folder, without touching anything around it. Use when the user wants to start, scaffold or set up a prototype, or compare frameworks side by side.
+description: Set up a self-contained frontend prototype (Vite with Svelte 5, Solid 2, React or another framework, strict TypeScript, vanilla CSS, Oxlint and Stylelint) in its own prototypes/<name>/ folder, without touching anything around it. Use when the user wants to start, scaffold or set up a prototype, or compare frameworks side by side.
 ---
 
 # Prototype setup
@@ -17,11 +17,23 @@ Ask only for what the user hasn't already said, one step at a time, in plain con
 
 1. **What are they prototyping?** Suggest a short kebab-case name from their answer. The prototype goes in `prototypes/<name>/` under the current working directory. If that folder already exists, suggest another name.
 2. **Which framework?** Offer Svelte 5, Solid 2 and React, which have tested setups below, or several side by side. If the user wants something else, such as vanilla TypeScript or Vue, use the matching Vite template and adapt the steps. With several frameworks, create sibling folders named `<name>-<framework>` (for example `prototypes/kanban-svelte/`), each fully self-contained.
-3. **What about git?** Check with `git rev-parse --show-toplevel`.
-   - Inside a git repo: ask whether git should ignore this prototype. If yes, append the prototype's path relative to the repo root (for example `prototypes/kanban/`) to the file printed by `git rev-parse --git-path info/exclude`. This changes no tracked files. If no, leave git alone.
+3. **Check git and confirm the plan.** Run `git rev-parse --show-toplevel`.
+   - Inside a git repo: the default is to create a `prototype/<name>` branch, scaffold the prototype folder(s) there, make an initial commit of the prototype folder(s), and push `prototype/<name>` to `origin` so it can be fetched on other machines.
    - Not inside a git repo: tell the user, ask what they want to do, and do that.
 
-Setup doesn't commit anything; committing is up to the user.
+Before creating the branch or writing any files, summarize the full plan — the branch name, prototype folder path(s), framework(s) and tools to scaffold, and the initial commit and push to `origin` — and ask the user if it sounds okay or if they want to change anything. Wait for confirmation before proceeding.
+
+If you run into any git or setup issues along the way, stop, explain what happened, and ask the user how to resolve it with your best recommendation.
+
+## Create the branch
+
+Inside a git repo using the default workflow, create and switch to `prototype/<name>` before scaffolding:
+
+```sh
+git switch -c prototype/<name>
+```
+
+When comparing several frameworks side by side, keep all sibling folders on the same `prototype/<name>` branch.
 
 ## Set up each prototype
 
@@ -59,7 +71,7 @@ Inside the prototype folder:
 
 ```sh
 pnpm install
-pnpm add -D oxlint oxfmt stylelint stylelint-config-recommended
+pnpm add -D oxlint stylelint stylelint-config-recommended
 ```
 
 Add the framework extras:
@@ -94,16 +106,6 @@ Replace `App` with a minimal shell: a `<main class="app">` (`className` in React
 - Solid: copy `assets/oxlint/solid.json`.
 - React: keep the template's `.oxlintrc.json`, which already has the React and hooks rules. If it is missing, copy `assets/oxlint/react.json`.
 
-**Oxfmt:** write `.oxfmtrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxfmt/configuration_schema.json"
-}
-```
-
-For Svelte, add `"svelte": true`. Oxfmt skips `.svelte` files without it.
-
 **Stylelint:** write `stylelint.config.js`:
 
 ```js
@@ -113,7 +115,7 @@ export default {
 };
 ```
 
-For Svelte, add `overrides: [{ files: ["**/*.svelte"], customSyntax: "postcss-html" }]`. The recommended config only flags mistakes and leaves layout to Oxfmt, so the two don't conflict.
+For Svelte, add `overrides: [{ files: ["**/*.svelte"], customSyntax: "postcss-html" }]`. The recommended config flags CSS mistakes without enforcing formatting.
 
 **Scripts:** set these in `package.json`, keeping `dev`, `build` and `preview` from the template:
 
@@ -121,8 +123,7 @@ For Svelte, add `overrides: [{ files: ["**/*.svelte"], customSyntax: "postcss-ht
 | --- | --- | --- |
 | `check` | `svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json` | `tsc -b` |
 | `lint` | `oxlint && stylelint "src/**/*.{css,svelte}"` | `oxlint && stylelint "src/**/*.css"` |
-| `format` | `oxfmt` | `oxfmt` |
-| `verify` | `pnpm check && pnpm lint && oxfmt --check` | `pnpm check && pnpm lint && oxfmt --check` |
+| `verify` | `pnpm check && pnpm lint` | `pnpm check && pnpm lint` |
 
 ### 7. Write the agent instructions
 
@@ -132,19 +133,29 @@ For Svelte, add `overrides: [{ files: ["**/*.svelte"], customSyntax: "postcss-ht
 
 ### 8. Check it works
 
-Run `pnpm format`, then `pnpm verify`. Both must pass with no errors before you finish. Then start `pnpm dev` briefly to confirm the server starts on the chosen port, and stop it.
+Run `pnpm verify`; it must pass with no errors before you finish. Then start `pnpm dev` briefly to confirm the server starts on the chosen port, and stop it.
+
+## Commit and push
+
+Inside a git repo using the default workflow, once every prototype passes verification, stage only the new prototype folder(s), make an initial commit on `prototype/<name>`, and push it to `origin`:
+
+```sh
+git add prototypes/<name>
+git commit -m "Scaffold <name> prototype"
+git push -u origin prototype/<name>
+```
 
 ## Finish
 
-For each prototype, tell the user:
+Tell the user:
 
-- where it is and how to run it (`pnpm dev` inside the folder, `http://localhost:<port>`)
-- whether git ignores it, or that it is untracked and left for them to commit
-- that their agent works best when started inside the prototype folder, so it picks up the prototype's `AGENTS.md`, and so it can see the files if git ignores them
+- for each prototype, where it is and how to run it (`pnpm dev` inside the folder, `http://localhost:<port>`)
+- the git status (the branch created, committed, and pushed to `origin`, or whatever alternative they chose)
+- that their agent works best when started inside the prototype folder, so it picks up the prototype's `AGENTS.md`
 
 Then ask what they want to build.
 
 ## Scope
 
-- Change nothing outside the prototype folder, except the `info/exclude` entry when the user asks for git to ignore the prototype.
+- Change no existing host-project files; keep all scaffolded files inside `prototypes/<name>/` and stage only the prototype folder(s) when committing on `prototype/<name>`.
 - Setup lays the foundation only. Libraries such as routers, state management or UI kits come later, when the prototype needs them.
