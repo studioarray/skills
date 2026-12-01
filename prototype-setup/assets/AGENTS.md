@@ -6,18 +6,20 @@ A frontend prototype. The user dictates changes and watches them hot reload at `
 
 - Keep changes inside this folder. Looking at the surrounding project for reference is fine.
 - Keep the app runnable after each change; the user is watching the browser.
+- There is no router by default; use `URLSearchParams` and `history.replaceState` for URL query state.
+- This standalone app is never production, so keep prototype controls visible in `<pm> build` previews. If a dev-only check is explicitly wanted, use `import.meta.env.DEV` instead of `process.env.NODE_ENV`.
+- Keep commits on this prototype's throwaway branch and push to `origin` so it can be fetched on other machines.
 
 ## Stack
 
-<framework>, Vite, strict TypeScript, <package-manager>. Oxlint, Oxfmt and Stylelint.
+<framework>, Vite, strict TypeScript, <package-manager>. Oxlint and Stylelint.
 
 ## Commands
 
 - `<pm> dev`: dev server on port <port>
-- `<pm> format`: format everything
-- `<pm> verify`: type check, lint and format check
+- `<pm> verify`: type check and lint
 
-After each change, run `<pm> format` and then `<pm> verify`, and fix any errors before reporting back.
+This is throwaway code — skip tests, extra error handling, and unnecessary abstractions — while still running `<pm> verify` after each change and fixing any errors before reporting back.
 
 ## Styles
 
